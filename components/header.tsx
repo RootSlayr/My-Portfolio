@@ -1,110 +1,62 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import Link from "next/link"
-import { Moon, Sun, Menu, X } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Menu, X } from "lucide-react"
+
+const navLinks = [
+  { label: "ABOUT", href: "#about" },
+  { label: "EXPERIENCE", href: "#experience" },
+  { label: "SKILLS", href: "#skills" },
+  { label: "PROJECTS", href: "#projects" },
+  { label: "PERSONAL", href: "#whoami" },
+  { label: "CONTACT", href: "#contact" },
+]
 
 export function Header() {
-  const [darkMode, setDarkMode] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  // Toggle dark mode
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode)
-    document.documentElement.classList.toggle("dark")
-  }
-
-  // Set initial dark mode based on user preference
-  useEffect(() => {
-    const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-    setDarkMode(isDark)
-    if (isDark) {
-      document.documentElement.classList.add("dark")
-    }
-  }, [])
-
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center space-x-2">
-          <span className="text-xl font-bold">Meet me</span>
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background">
+      <div className="px-6 md:px-12 flex h-12 items-center justify-between">
+        <Link href="/" className="mono text-sm font-bold tracking-widest text-foreground">
+          AC://
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex gap-6">
-          <Link href="#about" className="text-sm font-medium hover:text-primary transition-colors">
-            About
-          </Link>
-          <Link href="#skills" className="text-sm font-medium hover:text-primary transition-colors">
-            Skills
-          </Link>
-          <Link href="#projects" className="text-sm font-medium hover:text-primary transition-colors">
-            Projects
-          </Link>
-          <Link href="#contact" className="text-sm font-medium hover:text-primary transition-colors">
-            Contact
-          </Link>
-          <Link href="#whoami" className="text-sm font-medium hover:text-primary transition-colors">
-            Personal Life
-          </Link>
+        <nav className="hidden md:flex gap-8">
+          {navLinks.map(({ label, href }) => (
+            <Link
+              key={label}
+              href={href}
+              className="mono text-[0.65rem] tracking-widest text-muted-foreground hover:text-[#C8FF00] transition-colors"
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" onClick={toggleDarkMode} aria-label="Toggle dark mode">
-            {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-          </Button>
-
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
-        </div>
+        <button
+          className="md:hidden text-muted-foreground hover:text-foreground transition-colors"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle menu"
+        >
+          {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
       </div>
 
-      {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b">
-          <nav className="container flex flex-col py-4 gap-2">
-            <Link
-              href="#about"
-              className="px-4 py-2 text-sm font-medium hover:text-primary transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              About
-            </Link>
-            <Link
-              href="#skills"
-              className="px-4 py-2 text-sm font-medium hover:text-primary transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Skills
-            </Link>
-            <Link
-              href="#projects"
-              className="px-4 py-2 text-sm font-medium hover:text-primary transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Projects
-            </Link>
-            <Link
-              href="#contact"
-              className="px-4 py-2 text-sm font-medium hover:text-primary transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Contact
-            </Link>
-            <Link
-              href="#Whoami"
-              className="px-4 py-2 text-sm font-medium hover:text-primary transition-colors">
-              Who am I
-            </Link>
+        <div className="md:hidden border-t border-border bg-background">
+          <nav className="flex flex-col px-6 py-6 gap-5">
+            {navLinks.map(({ label, href }) => (
+              <Link
+                key={label}
+                href={href}
+                className="mono text-[0.65rem] tracking-widest text-muted-foreground hover:text-[#C8FF00] transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {label}
+              </Link>
+            ))}
           </nav>
         </div>
       )}

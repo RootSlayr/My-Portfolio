@@ -1,18 +1,15 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Card, CardContent } from "@/components/ui/card"
-import { Mail, Phone, MapPin, Send } from "lucide-react"
-import emailjs from 'emailjs-com'
-import { motion } from 'framer-motion'
+import { ArrowUpRight } from "lucide-react"
+import emailjs from "emailjs-com"
 
+emailjs.init("bhi0ydvKNR5nz3gAj")
 
-emailjs.init('bhi0ydvKNR5nz3gAj'); // Initialize EmailJS with your public key
+const inputClass =
+  "w-full bg-transparent border border-border px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#C8FF00] transition-colors mono"
+
 export function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -28,16 +25,6 @@ export function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Here you would typically handle form submission
-    console.log("Form submitted:", formData)
-    alert("Thank you for your message! I'll get back to you soon.")
-    setFormData({
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    })
-
     emailjs
       .send(
         process.env.SERVICE_ID!,
@@ -47,143 +34,126 @@ export function Contact() {
       )
       .then(
         () => {
-          alert("Thank you! Your message was sent.")
+          alert("Message sent.")
           setFormData({ name: "", email: "", subject: "", message: "" })
         },
         (error) => {
           console.error("FAILED...", error)
-          alert("Oops! Something went wrong.")
+          alert("Failed to send. Please email directly.")
         }
       )
-
   }
 
   return (
-    <motion.section
-      id="section"
-      className="py-24 px-4"
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      viewport={{ amount: 0.2 }}
-    >
-      <section id="contact" className="py-16 md:py-24">
-        <div className="container">
-          <h2 className="text-3xl font-bold text-center mb-4">Get In Touch</h2>
-          <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-12">
-            Have a project in mind or want to discuss potential opportunities? Feel free to reach out!
-          </p>
+    <section id="contact" className="border-b border-border">
+      <div className="border-b border-border px-6 md:px-12 py-3 flex items-center justify-between">
+        <span className="section-label">[ 06 ] — CONNECT</span>
+        <span className="section-label">INITIATE CONTACT</span>
+      </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="md:col-span-1">
-              <CardContent className="p-6 space-y-6">
-                <h3 className="text-xl font-semibold mb-4">Contact Information</h3>
+      <div className="px-6 md:px-12 py-16 grid md:grid-cols-3 gap-16">
+        {/* Contact info */}
+        <div>
+          <h2 className="text-4xl font-bold mb-12 leading-tight">
+            GET IN<br />TOUCH
+          </h2>
 
-                <div className="flex items-start gap-4">
-                  <Mail className="h-5 w-5 text-primary mt-0.5" />
-                  <div>
-                    <p className="font-medium">Email</p>
-                    <a
-                      href="mailto:anirudh.chida@gmail.com"
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      anirudh.chida@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <Phone className="h-5 w-5 text-primary mt-0.5" />
-                  <div>
-                    <p className="font-medium">Phone</p>
-                    <a href="tel:+61478478494" className="text-muted-foreground hover:text-primary transition-colors">
-                      +61478478494
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <MapPin className="h-5 w-5 text-primary mt-0.5" />
-                  <div>
-                    <p className="font-medium">Location</p>
-                    <p className="text-muted-foreground">Melbourne, Vic, AU</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="md:col-span-2">
-              <CardContent className="p-6">
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label htmlFor="name" className="text-sm font-medium">
-                        Your Name
-                      </label>
-                      <Input
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="John Doe"
-                        required
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor="email" className="text-sm font-medium">
-                        Your Email
-                      </label>
-                      <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="john@example.com"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label htmlFor="subject" className="text-sm font-medium">
-                      Subject
-                    </label>
-                    <Input
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      placeholder="Project Inquiry"
-                      required
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium">
-                      Message
-                    </label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="Tell me about your project..."
-                      rows={5}
-                      required
-                    />
-                  </div>
-
-                  <Button type="submit" className="w-full sm:w-auto gap-2">
-                    <Send className="h-4 w-4" />
-                    Send Message
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+          <div className="space-y-8">
+            <div>
+              <span className="section-label block mb-2">MAIL</span>
+              <a
+                href="mailto:anirudh.chida@gmail.com"
+                className="text-sm text-foreground hover:text-[#C8FF00] transition-colors flex items-center gap-1"
+              >
+                anirudh.chida@gmail.com <ArrowUpRight className="h-3 w-3" />
+              </a>
+            </div>
+            <div>
+              <span className="section-label block mb-2">PHONE</span>
+              <a
+                href="tel:+61478478494"
+                className="text-sm text-foreground hover:text-[#C8FF00] transition-colors"
+              >
+                +61 478 478 494
+              </a>
+            </div>
+            <div>
+              <span className="section-label block mb-2">LOCATION</span>
+              <p className="text-sm text-foreground">Melbourne, VIC, AU</p>
+            </div>
           </div>
         </div>
-      </section>
-    </motion.section>
+
+        {/* Form */}
+        <div className="md:col-span-2">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="name" className="section-label block mb-2">NAME</label>
+                <input
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="John Doe"
+                  required
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className="section-label block mb-2">EMAIL</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="john@example.com"
+                  required
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="subject" className="section-label block mb-2">SUBJECT</label>
+              <input
+                id="subject"
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                placeholder="Project Inquiry"
+                required
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="message" className="section-label block mb-2">MESSAGE</label>
+              <textarea
+                id="message"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Tell me about your project..."
+                rows={7}
+                required
+                className={`${inputClass} resize-none`}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="mono px-8 py-3 text-xs font-bold tracking-widest transition-colors"
+              style={{ backgroundColor: "#C8FF00", color: "#060606" }}
+              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = "#F0ECE3" }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = "#C8FF00" }}
+            >
+              SEND MESSAGE →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
   )
 }

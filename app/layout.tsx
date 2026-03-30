@@ -1,14 +1,23 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Space_Grotesk, Space_Mono } from "next/font/google"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"] })
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  weight: ["300", "400", "500", "600", "700"],
+})
+
+const spaceMono = Space_Mono({
+  subsets: ["latin"],
+  variable: "--font-space-mono",
+  weight: ["400", "700"],
+})
 
 export const metadata: Metadata = {
-  title: "Professional Portfolio",
-  description: "A showcase of my work and skills",
-    generator: 'v0.dev'
+  title: "Anirudh Chidambaram",
+  description: "Full Stack Developer & Engineer — Melbourne, AU",
 }
 
 export default function RootLayout({
@@ -18,8 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>{children}</body>
+      <body className={`${spaceGrotesk.variable} ${spaceMono.variable} ${spaceGrotesk.className}`}>
+        {children}
+      </body>
     </html>
   )
 }
-
