@@ -8,7 +8,7 @@ const roles = [
     period: "Sep 2025 — Present",
     location: "Melbourne, VIC",
     points: [
-      "Built and deployed ContextIQ — ROI's proprietary multi-tenant RAG pipeline on AWS (Lambda, ECR, API Gateway, S3) for AEO.",
+      "Built and deployed production RAG infrastructure on AWS (Lambda, ECR, API Gateway, S3) for AEO.",
       "Custom Reverse HyDE chunking, bge-base embeddings, ChromaDB vector store, Gemma for generation. Per-client prompt tuning for brand voice.",
       "CloudWatch monitoring on every invocation. S3-backed prompt versioning with rollback. Queue-based scheduling with built-in failure recovery.",
       "Built GA4 + Search Console API integration to surface keyword gaps and content opportunities across client portfolios.",

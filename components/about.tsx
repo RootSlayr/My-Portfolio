@@ -31,8 +31,7 @@ export function About() {
           <p className="text-muted-foreground mb-6 leading-relaxed text-sm md:text-base">
             AI engineer with a background in embedded systems, backend infrastructure, electrical
             engineering, and motorsport. Masters in IT from Monash University. Currently building
-            production AI systems at ROI Growth Agency — where I designed and shipped ContextIQ,
-            a multi-tenant RAG pipeline on AWS.
+            production AI systems at ROI Growth Agency.
           </p>
           <p className="text-muted-foreground mb-6 leading-relaxed text-sm md:text-base">
             Before AI, I was writing firmware validation tools at Kawasaki Robotics, fixing broken

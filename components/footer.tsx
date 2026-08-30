@@ -2,36 +2,25 @@ import Link from "next/link"
 
 export function Footer() {
   return (
-    <footer className="border-t border-border px-6 md:px-12 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
-      <p className="mono text-[0.65rem] tracking-widest text-muted-foreground">
-        © {new Date().getFullYear()} — ANIRUDH CHIDAMBARAM. ALL RIGHTS RESERVED.
-      </p>
-
-      <div className="flex items-center gap-8">
-        <Link
-          href="https://github.com/RootSlayr"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mono text-[0.65rem] tracking-widest text-muted-foreground hover:text-[#C8FF00] transition-colors"
-        >
-          GH
-        </Link>
-        <Link
-          href="https://www.linkedin.com/in/anirudh-chida/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mono text-[0.65rem] tracking-widest text-muted-foreground hover:text-[#C8FF00] transition-colors"
-        >
-          LI
-        </Link>
-        <Link
-          href="https://www.instagram.com/anirudhan.me?igsh=bjd2azg2eGNyejRs"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mono text-[0.65rem] tracking-widest text-muted-foreground hover:text-[#C8FF00] transition-colors"
-        >
-          IG
-        </Link>
+    <footer className="site-footer">
+      <div className="wrap footer-row">
+        <div>
+          <strong>ACHIDA</strong>
+          <span>© {new Date().getFullYear()} Anirudh Chidambaram</span>
+        </div>
+        <nav className="footer-links" aria-label="External links">
+          <Link href="https://github.com/RootSlayr" target="_blank" rel="noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </Link>
+          <Link
+            href="https://www.linkedin.com/in/anirudh-chida/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn <span aria-hidden="true">↗</span>
+          </Link>
+          <Link href="mailto:anirudh.chida@gmail.com">Email</Link>
+        </nav>
       </div>
     </footer>
   )
