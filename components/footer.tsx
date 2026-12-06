@@ -1,26 +1,25 @@
 import Link from "next/link"
+import { contact } from "@/components/site-data"
 
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="wrap footer-row">
+    <footer className="close on-field">
+      <div className="wrap close-grid">
+        <h2>Contact</h2>
         <div>
-          <strong>ACHIDA</strong>
-          <span>© {new Date().getFullYear()} Anirudh Chidambaram</span>
+          <Link className="close-mail" href={`mailto:${contact.email}`}>
+            {contact.email}
+          </Link>
+          <nav className="close-links" aria-label="Profiles">
+            <Link href={contact.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn<span className="sr-only"> (opens in new tab)</span>
+            </Link>
+            <Link href={contact.github} target="_blank" rel="noreferrer">
+              GitHub<span className="sr-only"> (opens in new tab)</span>
+            </Link>
+          </nav>
         </div>
-        <nav className="footer-links" aria-label="External links">
-          <Link href="https://github.com/RootSlayr" target="_blank" rel="noreferrer">
-            GitHub <span aria-hidden="true">↗</span>
-          </Link>
-          <Link
-            href="https://www.linkedin.com/in/anirudh-chida/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn <span aria-hidden="true">↗</span>
-          </Link>
-          <Link href="mailto:anirudh.chida@gmail.com">Email</Link>
-        </nav>
+        <p className="close-small">© 2026 Anirudh Chidambaram · ACHIDA · Melbourne</p>
       </div>
     </footer>
   )

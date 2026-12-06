@@ -4,7 +4,8 @@ test('homepage presents the ACHIDA identity', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveTitle(/ACHIDA/)
   await expect(page.getByRole('heading', { name: /Anirudh Chidambaram/i })).toBeVisible()
-  await expect(page.getByRole('link', { name: /See the work/i })).toHaveAttribute('href', '/projects/')
+  await expect(page.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/projects/')
+  await expect(page.getByText('Researcher')).toHaveCount(0)
 })
 
 test('primary routes render', async ({ page }) => {
@@ -18,7 +19,8 @@ test('mobile navigation exposes the route links', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('/')
   await page.getByText('Menu', { exact: true }).click()
-  await expect(page.getByRole('link', { name: 'Writing', exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Projects', exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'About', exact: true })).toBeVisible()
 })
 
 test('keyboard navigation exposes a visible skip link', async ({ page }) => {
@@ -32,7 +34,8 @@ test('keyboard navigation exposes a visible skip link', async ({ page }) => {
 test('project placeholders are not fake links', async ({ page }) => {
   await page.goto('/projects')
   await expect(page.locator('a[href="#"]')).toHaveCount(0)
-  await expect(page.getByText('Case study coming soon')).toHaveCount(3)
+  await expect(page.getByText('No public link yet')).toHaveCount(5)
+  await expect(page.getByText('Proprietary, not public')).toHaveCount(1)
 })
 
 test('key layouts do not overflow at supported widths', async ({ page }) => {

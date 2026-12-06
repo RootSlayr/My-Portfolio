@@ -3,19 +3,23 @@ import localFont from "next/font/local"
 import type React from "react"
 import "./globals.css"
 
+const display = localFont({
+  src: "./fonts/archivo-narrow-latin.woff2",
+  weight: "400 700",
+  variable: "--font-display",
+  display: "swap",
+})
+
 const sans = localFont({
-  src: "./fonts/ibm-plex-sans-latin.woff2",
-  weight: "100 700",
+  src: "./fonts/archivo-latin.woff2",
+  weight: "100 900",
   variable: "--font-sans",
   display: "swap",
 })
 
 const mono = localFont({
-  src: [
-    { path: "./fonts/ibm-plex-mono-regular-latin.woff2", weight: "400" },
-    { path: "./fonts/ibm-plex-mono-medium-latin.woff2", weight: "500" },
-    { path: "./fonts/ibm-plex-mono-semibold-latin.woff2", weight: "600" },
-  ],
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "100 800",
   variable: "--font-mono",
   display: "swap",
 })
@@ -23,33 +27,33 @@ const mono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://achida.net"),
   title: {
-    default: "Anirudh Chidambaram | Engineer, Builder, Researcher | ACHIDA",
+    default: "Anirudh Chidambaram | AI & Full-Stack Engineer | ACHIDA",
     template: "%s | ACHIDA",
   },
   description:
-    "The portfolio of Anirudh Chidambaram, an engineer building across AI, backend systems, embedded devices, and electrical engineering.",
+    "Anirudh Chidambaram, an AI and full-stack engineer building agentic systems and production RAG on AWS, with a background in backend, embedded and electrical engineering.",
   alternates: { canonical: "/" },
   authors: [{ name: "Anirudh Chidambaram", url: "https://achida.net" }],
   creator: "Anirudh Chidambaram",
   openGraph: {
-    title: "Anirudh Chidambaram | Engineer, Builder, Researcher | ACHIDA",
+    title: "Anirudh Chidambaram | AI & Full-Stack Engineer | ACHIDA",
     description:
-      "AI, software systems, embedded devices, and the engineering required to make them work.",
+      "Agentic systems, production RAG, AWS cloud and security, from an engineer who started in electrical hardware.",
     url: "/",
     siteName: "ACHIDA",
     type: "profile",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anirudh Chidambaram | Engineer, Builder, Researcher | ACHIDA",
+    title: "Anirudh Chidambaram | AI & Full-Stack Engineer | ACHIDA",
     description:
-      "AI, software systems, embedded devices, and the engineering required to make them work.",
+      "Agentic systems, production RAG, AWS cloud and security, from an engineer who started in electrical hardware.",
   },
 }
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#050806",
+  colorScheme: "light",
+  themeColor: "#0F4A3C",
 }
 
 const structuredData = {
@@ -62,7 +66,7 @@ const structuredData = {
       alternateName: "ACHIDA",
       url: "https://achida.net",
       image: "https://achida.net/images/me.jpg",
-      jobTitle: "AI Developer",
+      jobTitle: "AI & Full-Stack Engineer",
       homeLocation: { "@type": "Place", name: "Melbourne, Australia" },
       alumniOf: {
         "@type": "CollegeOrUniversity",
@@ -97,7 +101,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content

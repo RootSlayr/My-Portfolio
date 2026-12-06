@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
-import Image from "next/image"
-import Link from "next/link"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
+import { ProjectEntry } from "@/components/project-entry"
 import { projects } from "@/components/site-data"
 
 const description =
@@ -43,61 +42,25 @@ export default function ProjectsPage() {
             __html: JSON.stringify(projectJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <header className="page-masthead">
+        <header className="masthead">
           <div className="wrap">
-            <span className="eyebrow">Project index</span>
-            <h1>Systems built across software and hardware.</h1>
-            <p className="page-deck">
-              Product experiments, computer vision, full-stack software, and the
-              electrical work that started the whole thing.
+            <h1>Things I built, and how they work.</h1>
+            <p className="deck">
+              Production AI, computer vision, a booking platform and an electric race
+              car. Where there is a public link, the title opens it.
             </p>
           </div>
         </header>
-        <section className="section" aria-label="Selected projects">
-          <div className="wrap project-gallery">
-            {projects.map((project) => (
-              <article className="project-card" key={project.number}>
-                <div className="project-media">
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    width={1200}
-                    height={750}
-                    priority={project.number === "01"}
-                    sizes="(max-width: 760px) calc(100vw - 2rem), 38rem"
-                  />
-                </div>
-                <div className="project-card-body">
-                  <div className="project-card-topline">
-                    <span className="eyebrow">{project.kind}</span>
-                    <span className="work-number">{project.number}</span>
-                  </div>
-                  <h2>{project.title}</h2>
-                  <p>{project.description}</p>
-                  <div className="work-meta">
-                    {project.tags.map((tag) => (
-                      <span className="tag" key={tag}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="link-row">
-                    {project.href ? (
-                      <Link
-                        className="text-link"
-                        href={project.href}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Open project <span aria-hidden="true">↗</span>
-                      </Link>
-                    ) : (
-                      <span className="availability">Case study coming soon</span>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
+        <section className="section" style={{ paddingTop: 0 }} aria-label="Projects">
+          <div className="wrap">
+            <div className="row">
+              <h2>Projects</h2>
+              <div className="entries">
+                {projects.map((project) => (
+                  <ProjectEntry project={project} key={project.title} />
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       </main>

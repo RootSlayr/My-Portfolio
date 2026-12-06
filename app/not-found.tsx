@@ -6,22 +6,16 @@ export default function NotFound() {
   return (
     <div className="site-shell">
       <Header />
-      <main id="main-content" className="not-found-layout">
-        <div className="wrap">
-          <h1>404</h1>
-          <h2>This route is not wired.</h2>
-          <p>
-            The page does not exist, but the rest of the site is behaving itself.
-          </p>
-          <div className="link-row">
-            <Link className="button button-solid" href="/">
-              Return home
-            </Link>
-            <Link className="text-link" href="/projects">
-              Browse projects
-            </Link>
+      <main id="main-content">
+        <header className="masthead">
+          <div className="wrap">
+            <h1>No page at this address.</h1>
+            <p className="deck">
+              <Link href="/">Go to the home page</Link> or{" "}
+              <Link href="/projects">see the projects</Link>.
+            </p>
           </div>
-        </div>
+        </header>
       </main>
       <Footer />
     </div>
