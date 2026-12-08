@@ -1,0 +1,22 @@
+/**
+ * Cloudflare Worker config for achida.net.
+ * The site is a static Next.js export (output: "export" -> ./out), so this Worker
+ * only serves static assets: there is no server code.
+ * Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "silent-snow-92d2",
+	"compatibility_date": "2026-08-30",
+	"assets": {
+		// Output of `npm run build`
+		"directory": "./out",
+		// next.config has trailingSlash: true, so /about/ is served from out/about/index.html
+		"html_handling": "auto-trailing-slash",
+		// Unknown paths serve out/404.html with a 404 status
+		"not_found_handling": "404-page"
+	},
+	"observability": {
+		"enabled": true
+	}
+}
