@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
-import { Footer } from "@/components/footer"
-import { Header } from "@/components/header"
+import Link from "next/link"
+import { Reveal, Sleeve } from "@/components/story/motion"
 
-const description =
-  "Prototypes, tools, and hardware experiments by Anirudh Chidambaram. Nothing is published here yet."
+const description = "Prototypes, tools and hardware experiments by Anirudh Chidambaram. Nothing is published here yet."
 
 export const metadata: Metadata = {
   title: "Lab",
@@ -14,19 +13,26 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Lab | ACHIDA", description },
 }
 
-export default function LabPage() {
+export default function Page() {
   return (
-    <div className="site-shell">
-      <Header />
-      <main id="main-content">
-        <header className="masthead">
-          <div className="wrap">
-            <h1>Lab</h1>
-            <p className="deck">Prototypes, small tools and hardware experiments will be posted here once they are worth reading. Nothing yet.</p>
-          </div>
-        </header>
-      </main>
-      <Footer />
-    </div>
+    <main id="main-content" data-owner="Lab" style={{ minHeight: "100svh" }}>
+      <section className="chapter" data-chapter="Lab">
+        <div className="inner">
+          <Sleeve as="h1" wire="firmware">
+            Workbench empty
+          </Sleeve>
+          <Reveal>
+            <p className="lede" style={{ marginTop: 0 }}>
+              Prototypes, small tools and hardware experiments will land here once they are useful.
+            </p>
+            <div className="hero-actions" style={{ paddingInline: 0 }}>
+              <Link className="tag red" href="/projects/">
+                Read the project stories
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </main>
   )
 }

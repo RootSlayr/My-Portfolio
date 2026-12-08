@@ -1,23 +1,26 @@
 import Link from "next/link"
-import { Footer } from "@/components/footer"
-import { Header } from "@/components/header"
+import { Reveal, Sleeve } from "@/components/story/motion"
 
 export default function NotFound() {
   return (
-    <div className="site-shell">
-      <Header />
-      <main id="main-content">
-        <header className="masthead">
-          <div className="wrap">
-            <h1>No page at this address.</h1>
-            <p className="deck">
-              <Link href="/">Go to the home page</Link> or{" "}
-              <Link href="/projects">see the projects</Link>.
+    <main id="main-content" data-owner="404" style={{ minHeight: "100svh" }}>
+      <section className="chapter" data-chapter="404">
+        <div className="inner">
+          <Sleeve as="h1" wire="hardware">
+            Open circuit
+          </Sleeve>
+          <Reveal>
+            <p className="lede" style={{ marginTop: 0 }}>
+              That page does not exist. The rest of the harness is behaving itself.
             </p>
-          </div>
-        </header>
-      </main>
-      <Footer />
-    </div>
+            <div className="hero-actions" style={{ paddingInline: 0 }}>
+              <Link className="tag red" href="/">
+                Return home
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </main>
   )
 }

@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T12:00:00.000Z",
+  "title": "Design System: ACHIDA",
+  "extensions": {
+    "colorMeta": {
+      "loom": {
+        "role": "neutral",
+        "displayName": "Loom Black",
+        "canonical": "#151311",
+        "tonalRamp": [
+          "#0b0a09",
+          "#151311",
+          "#1f1c19",
+          "#35312d",
+          "#57524c",
+          "#807a72",
+          "#aea89f",
+          "#d6d1c8"
+        ]
+      },
+      "loom-raised": {
+        "role": "neutral",
+        "displayName": "Loom Raised",
+        "canonical": "#1f1c19",
+        "tonalRamp": [
+          "#0b0a09",
+          "#151311",
+          "#1f1c19",
+          "#35312d",
+          "#57524c",
+          "#807a72",
+          "#aea89f",
+          "#d6d1c8"
+        ]
+      },
+      "sleeve": {
+        "role": "neutral",
+        "displayName": "Heat-Shrink Sleeve White",
+        "canonical": "#f1eee6",
+        "tonalRamp": [
+          "#2a2723",
+          "#4d4943",
+          "#756f67",
+          "#9d978d",
+          "#bfb9ae",
+          "#d8d3c8",
+          "#e8e4da",
+          "#f1eee6"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Graphite Connector Plate",
+        "canonical": "#24211e",
+        "tonalRamp": [
+          "#0e0d0c",
+          "#171512",
+          "#24211e",
+          "#3d3833",
+          "#5a544d",
+          "#7d766d",
+          "#a39c92",
+          "#cfc9bf"
+        ]
+      },
+      "plate-line": {
+        "role": "neutral",
+        "displayName": "Plate Line",
+        "canonical": "#3d3833",
+        "tonalRamp": [
+          "#0e0d0c",
+          "#171512",
+          "#24211e",
+          "#3d3833",
+          "#5a544d",
+          "#7d766d",
+          "#a39c92",
+          "#cfc9bf"
+        ]
+      },
+      "wire-hardware": {
+        "role": "primary",
+        "displayName": "Hardware Red Wire",
+        "canonical": "#d5372b",
+        "tonalRamp": [
+          "#3a0f0b",
+          "#611813",
+          "#8d2119",
+          "#b02a20",
+          "#d5372b",
+          "#e56c60",
+          "#f0a39b",
+          "#f9d6d2"
+        ]
+      },
+      "wire-firmware": {
+        "role": "secondary",
+        "displayName": "Firmware Yellow Wire",
+        "canonical": "#efc21b",
+        "tonalRamp": [
+          "#3d3005",
+          "#665108",
+          "#927509",
+          "#c19b0f",
+          "#efc21b",
+          "#f5d453",
+          "#f9e48f",
+          "#fcf3c9"
+        ]
+      },
+      "wire-backend": {
+        "role": "secondary",
+        "displayName": "Backend Blue Wire",
+        "canonical": "#3a6af0",
+        "tonalRamp": [
+          "#0d1a45",
+          "#16296f",
+          "#203fa8",
+          "#2a54d0",
+          "#3a6af0",
+          "#6c91f4",
+          "#a0b8f8",
+          "#d3dffc"
+        ]
+      },
+      "wire-ai": {
+        "role": "secondary",
+        "displayName": "AI Green Wire",
+        "canonical": "#27a868",
+        "tonalRamp": [
+          "#0a2e1c",
+          "#104a2d",
+          "#177044",
+          "#1d8c55",
+          "#27a868",
+          "#5cc590",
+          "#98dcb9",
+          "#d0f0e0"
+        ]
+      },
+      "wire-contact": {
+        "role": "secondary",
+        "displayName": "Contact Violet Wire",
+        "canonical": "#9a6ae6",
+        "tonalRamp": [
+          "#271645",
+          "#3e2370",
+          "#5b349f",
+          "#7a4fc8",
+          "#9a6ae6",
+          "#b793ee",
+          "#d1b9f5",
+          "#eadffb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Sleeve Print",
+        "purpose": "Bold uppercase Barlow Condensed on a cream sleeve: section headings and project titles, capped at 6rem."
+      },
+      "hero-name": {
+        "displayName": "Name Plate",
+        "purpose": "The name on the hero sleeve, sized by container width, capped at 6rem."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "One pull statement per page, max 20ch."
+      },
+      "headline": {
+        "displayName": "Moment Title",
+        "purpose": "Moment titles in the pinned moments scene (up to 4.2rem)."
+      },
+      "title": {
+        "displayName": "Tag Print",
+        "purpose": "Nav tags, run labels, pin links, terminal names, project card titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose in 36 to 44rem columns, muted to 72% on the ground."
+      },
+      "label": {
+        "displayName": "Pin Data",
+        "purpose": "Mono pin codes, signal names, dates, hero subtitle and the chapter counter. Roles, kinds and closing lines are Barlow Condensed caps instead."
+      }
+    },
+    "shadows": [
+      {
+        "name": "mounted-plate",
+        "value": "0 18px 40px rgb(0 0 0 / 50%)",
+        "purpose": "Hero sleeve and hero connector lifting off the ground."
+      },
+      {
+        "name": "loom-label",
+        "value": "0 6px 16px rgb(0 0 0 / 45%)",
+        "purpose": "Vertical chapter sleeve on the sticky harness."
+      },
+      {
+        "name": "energised-connector",
+        "value": "0 0 0 4px var(--wire), 0 18px 36px rgb(0 0 0 / 45%)",
+        "purpose": "Hover and focus on a project connector: its wire rings the plate."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All entrances, wire draws and hover lifts."
+      },
+      {
+        "name": "wire-cascade",
+        "value": "1.3s per wire, 0.12s stagger, then plate wipe 1s at 0.35s, pins fade at 1.1s +0.1s each",
+        "purpose": "The one hero energise moment, once."
+      },
+      {
+        "name": "sleeve-slide",
+        "value": "0.8s, x from -36px",
+        "purpose": "Headings slide on from the harness side, once."
+      },
+      {
+        "name": "wire-run-draw",
+        "value": "scrubbed: scaleX 0 to 1 per wire in sequence across the pinned layers scene",
+        "purpose": "Layer wires draw one after another as scroll scrubs the pinned scene."
+      },
+      {
+        "name": "scroll-spring",
+        "value": "harness and spine spring stiffness 110 to 120, damping 28 to 30; pinned-scene progress spring stiffness 400, damping 50",
+        "purpose": "Harness and moments spine fill with scroll; pinned scenes track scroll progress."
+      },
+      {
+        "name": "pinned-scene",
+        "value": "height calc(steps x 100svh): layers 3.4, moments 0.62 per entry; sticky stage under the header",
+        "purpose": "Scroll-scrubbed scenes; fall back to stacked content under reduced motion, max-height 600px and no JS."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "hero-stack",
+        "value": "1100px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "mobile",
+        "value": "640px"
+      },
+      {
+        "name": "short-viewport",
+        "value": "max-height 600px (pinned scenes stack)"
+      },
+      {
+        "name": "frame",
+        "value": "88rem (1408px) centred frame"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nav Tag",
+      "kind": "nav",
+      "refersTo": "tag",
+      "description": "Cream nav tag; current page turns hardware red.",
+      "html": "<a class=\"ds-tag\" href=\"#\">Projects</a> <a class=\"ds-tag ds-tag-current\" href=\"#\" aria-current=\"page\">About</a>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; padding: 0.4rem 0.95rem; border-radius: 3px; background: var(--sleeve, #f1eee6); color: #151311; font: 700 1.1rem/1 var(--display, 'Barlow Condensed', 'Arial Narrow', sans-serif); letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none; transition: transform 180ms cubic-bezier(0.16,1,0.3,1); } .ds-tag:hover { transform: translateY(-2px); } .ds-tag:focus-visible { outline: 3px solid #efc21b; outline-offset: 4px; } .ds-tag-current { background: #d5372b; color: #f1eee6; }"
+    },
+    {
+      "name": "Primary Action Tag",
+      "kind": "button",
+      "refersTo": "tag-primary",
+      "description": "The one red action tag.",
+      "html": "<a class=\"ds-tag-red\" href=\"#\">Trace the harness</a>",
+      "css": ".ds-tag-red { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.4rem; border-radius: 3px; background: #d5372b; color: #f1eee6; font: 700 1.3rem/1 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none; transition: transform 180ms cubic-bezier(0.16,1,0.3,1); } .ds-tag-red:hover { transform: translateY(-2px); } .ds-tag-red:focus-visible { outline: 3px solid #efc21b; outline-offset: 4px; }"
+    },
+    {
+      "name": "Sleeve Heading",
+      "kind": "custom",
+      "refersTo": "sleeve-heading",
+      "description": "Cream printed sleeve with a wire stub back toward the harness.",
+      "html": "<div style=\"padding-left:56px\"><h2 class=\"ds-sleeve\">The layers</h2></div>",
+      "css": ".ds-sleeve { position: relative; display: inline-block; margin: 0; padding: 0.1em 0.32em 0.06em; border-radius: 6px; background: #f1eee6; color: #151311; font: 700 3.2rem/0.98 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.005em; text-transform: uppercase; } .ds-sleeve::before { position: absolute; top: 50%; right: 100%; width: 56px; height: 8px; margin-top: -4px; background: #3a6af0; content: ''; }"
+    },
+    {
+      "name": "Connector Card",
+      "kind": "card",
+      "refersTo": "connector-card",
+      "description": "Graphite plate with a column of wire-coloured pin holes, kind and a layer tag; rings its wire on hover.",
+      "html": "<div style=\"padding-left:28px\"><a class=\"ds-conn\" href=\"#\"><div><h3>PixTag</h3><span class=\"ds-kind\">Firmware, device</span></div><span class=\"ds-go\"><span>Open story</span><span class=\"ds-layer\">Firmware</span></span></a></div>",
+      "css": ".ds-conn { position: relative; display: grid; min-height: 14rem; align-content: space-between; gap: 2rem; padding: 1.5rem 1.6rem 1.4rem 2.3rem; border: 1px solid #3d3833; border-radius: 4px; background: #24211e; color: #f1eee6; text-decoration: none; transition: transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms cubic-bezier(0.16,1,0.3,1); } .ds-conn::before { position: absolute; top: 50%; right: 100%; width: 28px; height: 10px; margin-top: -5px; background: #efc21b; content: ''; } .ds-conn::after { position: absolute; top: 1.25rem; bottom: 1.25rem; left: 0.7rem; width: 0.7rem; background: radial-gradient(circle, #efc21b 38%, transparent 42%) 0 0 / 0.7rem 1.4rem no-repeat space; opacity: 0.9; content: ''; } .ds-conn:hover, .ds-conn:focus-visible { box-shadow: 0 0 0 4px #efc21b, 0 18px 36px rgb(0 0 0 / 45%); transform: translateX(6px); outline: none; } .ds-conn h3 { margin: 0; font: 700 2.4rem/0.98 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.01em; text-transform: uppercase; } .ds-kind { display: block; margin-top: 0.6rem; color: rgb(241 238 230 / 72%); font: 700 0.95rem/1.3 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; } .ds-go { display: flex; align-items: center; justify-content: space-between; font: 700 1.1rem/1 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; } .ds-layer { padding: 0.25rem 0.6rem; border-radius: 3px; background: #efc21b; color: #151311; font-size: 0.95rem; }"
+    },
+    {
+      "name": "Pin-out Plate",
+      "kind": "custom",
+      "refersTo": "pinout",
+      "description": "Facts as connector pins: code, coloured pin, mono signal, display-caps value.",
+      "html": "<dl class=\"ds-pinout\"><div style=\"--c:#d5372b\"><span class=\"ds-pn\">P1</span><dt>Based</dt><dd>Melbourne</dd></div><div style=\"--c:#efc21b\"><span class=\"ds-pn\">P2</span><dt>Timeline</dt><dd>2019 now</dd></div></dl>",
+      "css": ".ds-pinout { width: 100%; margin: 0; padding: 0.25rem 0.5rem 0.25rem 0; border: 1px solid #3d3833; border-radius: 4px; background: #24211e; color: #f1eee6; } .ds-pinout > div { display: grid; grid-template-columns: 4.5rem minmax(6rem, 10rem) 1fr; gap: 1rem; align-items: center; padding: 1.1rem 1.5rem 1.1rem 0; border-bottom: 1px solid #3d3833; } .ds-pinout > div:last-child { border-bottom: 0; } .ds-pinout dt { font: 500 0.82rem/1.3 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; } .ds-pinout dt::before { display: inline-block; width: 1.1rem; height: 1.1rem; margin-right: 0.7rem; border-radius: 50%; background: var(--c); vertical-align: -0.2em; content: ''; } .ds-pn { padding-left: 1.2rem; font: 500 0.82rem/1 'JetBrains Mono', ui-monospace, monospace; opacity: 0.78; } .ds-pinout dd { margin: 0; font: 700 2rem/1.05 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.01em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Hero Connector",
+      "kind": "nav",
+      "refersTo": "pinout",
+      "description": "Graphite connector whose pins are the section links; each wire lands on a pin dot.",
+      "html": "<nav class=\"ds-hc\"><a class=\"ds-pin\" href=\"#\" style=\"--c:#d5372b\"><i></i>Layers<small>P1</small></a><a class=\"ds-pin\" href=\"#\" style=\"--c:#efc21b\"><i></i>Moments<small>P2</small></a></nav>",
+      "css": ".ds-hc { width: 21rem; padding: 1rem 1.25rem 1rem 1.1rem; border: 1px solid #3d3833; border-radius: 4px; background: #24211e; color: #f1eee6; box-shadow: 0 18px 40px rgb(0 0 0 / 50%); } .ds-pin { display: flex; align-items: center; gap: 0.8rem; min-height: 2.9rem; border-bottom: 1px solid #3d3833; color: inherit; font: 700 1.2rem/1 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; } .ds-pin:last-child { border-bottom: 0; } .ds-pin i { flex: none; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--c); } .ds-pin:hover { background: color-mix(in srgb, var(--c) 18%, transparent); } .ds-pin:focus-visible { outline: 3px solid #efc21b; outline-offset: 4px; } .ds-pin small { margin-left: auto; font: 500 0.72rem/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.04em; opacity: 0.78; }"
+    },
+    {
+      "name": "Layer Run",
+      "kind": "custom",
+      "refersTo": "sleeve-heading",
+      "description": "Cream label, wire, keyed plate end cap, one line of copy; the wire draws with scroll in the pinned scene.",
+      "html": "<div class=\"ds-run\"><div class=\"ds-run-head\"><span class=\"ds-run-label\">Backend</span><span class=\"ds-run-wire\"></span><span class=\"ds-run-end\"></span></div><p>APIs and infrastructure that hold up under load.</p></div>",
+      "css": ".ds-run { --wire: #3a6af0; color: #f1eee6; } .ds-run-head { display: flex; align-items: center; } .ds-run-label { flex: none; padding: 0.35rem 0.9rem; border-radius: 4px; background: #f1eee6; color: #151311; font: 700 1.8rem/1 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; } .ds-run-wire { flex: 1; height: 10px; border-radius: 5px; background: var(--wire); } .ds-run-end { flex: none; width: 1.5rem; height: 1.5rem; border-radius: 3px; background: #24211e; box-shadow: inset 0 0 0 5px var(--wire); } .ds-run p { margin: 0.9rem 0 0; color: rgb(241 238 230 / 72%); font: 400 1.0625rem/1.6 Barlow, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Terminal Route",
+      "kind": "custom",
+      "refersTo": "terminal",
+      "description": "Two graphite terminal plates joined by a layer-coloured wire.",
+      "html": "<ul class=\"ds-terminals\"><li class=\"ds-terminal\"><b>01</b><strong>Sensor</strong><small>Reads the frame.</small></li><li class=\"ds-terminal\"><b>02</b><strong>Firmware</strong><small>Packs and sends it.</small></li></ul>",
+      "css": ".ds-terminals { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 0; padding: 0; list-style: none; --wire: #efc21b; } .ds-terminal { position: relative; display: grid; gap: 0.4rem; align-content: start; min-height: 9.5rem; padding: 1rem 1.1rem; border: 1px solid #3d3833; border-radius: 4px; background: #24211e; color: #f1eee6; } .ds-terminal + .ds-terminal::before { position: absolute; top: 2.1rem; right: 100%; width: 1.5rem; height: 8px; margin-top: -4px; background: var(--wire); content: ''; } .ds-terminal b { color: rgb(241 238 230 / 72%); font: 500 0.82rem/1 'JetBrains Mono', ui-monospace, monospace; } .ds-terminal strong { font: 700 1.5rem/1.05 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.02em; text-transform: uppercase; } .ds-terminal small { color: rgb(241 238 230 / 72%); font: 500 0.9rem/1.35 Barlow, system-ui, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Harness Loom",
+    "overview": "The site is one wiring harness: a bundle of colour-coded wires routed through every layer of the work, which the visitor traces end to end. The ground is loom black. Every printed label is a heat-shrink sleeve in off-white. Every container of content is a graphite connector plate that holds sleeve-white text. The five wire colours are the layer roles (hardware, firmware, backend, AI, contact).\n\nDensity is generous and calm: the whole site sits in one centred frame (88rem, hairline edges) with wide single-column chapters separated by hairlines, and one loud object per chapter. Two chapters, the layers and the pivotal moments, are pinned scenes that the scroll scrubs. Type is large, condensed and uppercase wherever it is printed, quiet Barlow wherever it is read, and mono wherever it is data. Colour appears only as wire.",
+    "keyCharacteristics": [
+      "One dark ground, one raised band, one graphite plate surface, sleeve white for print, five wire colours used only as wire.",
+      "Headings are sleeves: filled cream plates with a wire stub running back to the left harness.",
+      "Content containers are graphite plates with a 1px plate-line border and sleeve-white text.",
+      "The page is a framed panel: 88rem wide, centred, with 1px hair edges; the harness rides sticky inside it.",
+      "Motion is wire behaviour: wires draw, pins energise, a spine fills with scroll. Entrances run once per element; the two pinned scenes are scrubbed by scroll position."
+    ],
+    "rules": [
+      {
+        "name": "The Wire-Only Rule",
+        "body": "The five wire colours appear only as wire: stubs, runs, pins, pin holes, the harness, a role line, and the small layer tag on a project card. Never as a background fill for a panel and never as body text, with the exceptions of the hardware-red tag and that layer tag.",
+        "section": "colors"
+      },
+      {
+        "name": "The Layer-Meaning Rule",
+        "body": "A wire colour always means its layer. A project, moment or heading takes the colour of its layer field; do not pick a wire colour for looks.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Print Rule",
+        "body": "Dark text sits only on sleeve white or on a wire-coloured tag; light text sits only on loom, loom raised or graphite plate. Cream is for printed labels, nav tags and headings, never for a content container.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed-Caps Rule",
+        "body": "Barlow Condensed is always bold and always uppercase. Barlow is uppercase nowhere.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pin-Data Rule",
+        "body": "Mono is for pin-out data: codes, signal names, dates, counters and the hero subtitle. It never sets a paragraph or a heading. Roles, kinds and closing lines are Barlow Condensed caps, not mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Until-Mounted Rule",
+        "body": "Chapters, text and rules are flat. Only a sleeve or connector that sits over the ground gets a shadow, and a ring of its own wire colour marks interaction.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set every heading as a sleeve (cream plate, loom-black Barlow Condensed uppercase) with a wire stub in the layer colour.",
+      "Do put content in graphite plates (plate fill, 1px plate-line border, 4px radius, sleeve-white text).",
+      "Do let a wire colour mean its layer, and attach it to a wire, pin, pin hole or role line.",
+      "Do keep mono for pin-out data, pin codes, dates, the harness counter and the hero subtitle, at 0.72 to 0.9rem uppercase with tracking.",
+      "Do derive pin numbers from row index rather than hard-coding them.",
+      "Do keep the 3px firmware-yellow focus ring on every interactive element.",
+      "Do run entrance motion once per element, scrub only the two pinned scenes and the harness with scroll, and always provide the stacked fallback for `prefers-reduced-motion`, short viewports and no JavaScript.",
+      "Do keep every chapter inside the 88rem frame."
+    ],
+    "donts": [
+      "Don't fill panels or buttons with wire colours; the exceptions are the hardware-red action and current-page tag, and the small layer tag on a project card.",
+      "Don't put cream on a content container; cream is for sleeves, tags and headings.",
+      "Don't add a third surface colour or a gradient (the five-stripe bundle bar under 1100px is the sole multi-colour band), and don't put dark text on the loom ground.",
+      "Don't make a grid of equal cards; project connectors vary in span.",
+      "Don't set Barlow Condensed in lower case or at regular weight, or Barlow in capitals.",
+      "Don't use glyph icons; arrows are drawn SVG.",
+      "Don't add small uppercase kicker or eyebrow lines above headings.",
+      "Don't set display type above 6rem.",
+      "Don't pin a new chapter without the plain stacked fallback; pinning is reserved for the layers and moments scenes."
+    ]
+  }
+}

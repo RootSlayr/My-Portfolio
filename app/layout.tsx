@@ -1,18 +1,25 @@
 import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local"
 import type React from "react"
+import { Footer } from "@/components/footer"
+import { Header } from "@/components/header"
+import { Loom } from "@/components/story/loom"
 import "./globals.css"
 
 const display = localFont({
-  src: "./fonts/archivo-narrow-latin.woff2",
-  weight: "400 700",
+  src: [
+    { path: "./fonts/barlow-condensed-400-latin.woff2", weight: "400" },
+    { path: "./fonts/barlow-condensed-700-latin.woff2", weight: "700" },
+  ],
   variable: "--font-display",
   display: "swap",
 })
 
 const sans = localFont({
-  src: "./fonts/archivo-latin.woff2",
-  weight: "100 900",
+  src: [
+    { path: "./fonts/barlow-400-latin.woff2", weight: "400" },
+    { path: "./fonts/barlow-700-latin.woff2", weight: "700" },
+  ],
   variable: "--font-sans",
   display: "swap",
 })
@@ -52,8 +59,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: "#0F4A3C",
+  colorScheme: "dark",
+  themeColor: "#151311",
 }
 
 const structuredData = {
@@ -112,7 +119,15 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
-        {children}
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}path[data-reveal],.hero-wires path{stroke-dasharray:none!important;stroke-dashoffset:0!important}.pin-scene{height:auto!important}.pin-stage{position:static!important;height:auto!important;overflow:visible!important}.pm-item{position:static!important}.pm-index-wrap{display:none!important}"}</style>
+        </noscript>
+        <Header />
+        <div className="frame">
+          <Loom />
+          {children}
+          <Footer />
+        </div>
       </body>
     </html>
   )

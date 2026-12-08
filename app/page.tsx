@@ -1,87 +1,73 @@
-import Image from "next/image"
-import Link from "next/link"
-import { ExperienceList } from "@/components/experience-list"
-import { Footer } from "@/components/footer"
-import { Header } from "@/components/header"
-import { ProjectEntry } from "@/components/project-entry"
-import { projects } from "@/components/site-data"
-import { Traces } from "@/components/traces"
+import type { CSSProperties } from "react"
+import { experience, layers } from "@/components/site-data"
+import { HeroHarness } from "@/components/story/hero-harness"
+import { Reveal, Sleeve } from "@/components/story/motion"
+import { PinnedLayers, PinnedMoments } from "@/components/story/pinned"
+import { ProjectGrid } from "@/components/story/project-grid"
+import { wireVar } from "@/components/story/wire"
 
-const facts = [
-  { label: "Now", value: "AI & Full-Stack Engineer, ROI.COM.AU Growth Agency" },
-  { label: "Based in", value: "Melbourne, Australia" },
-  { label: "Studied", value: "Monash (M.IT), PSG Tech (BE, Electrical and Electronics)" },
-  { label: "Started in", value: "Electrical hardware and embedded robotics" },
-]
+const moments = [...experience].reverse()
+
+const pinout = [
+  { pin: "P1", signal: "Focus", value: "AI on Prod", wire: "ai" },
+  { pin: "P2", signal: "Now", value: "ROI.COM.AU Growth Agency", wire: "backend" },
+  { pin: "P3", signal: "Based", value: "Melbourne", wire: "firmware" },
+  { pin: "P4", signal: "Timeline", value: "2019 — now", wire: "hardware" },
+] as const
 
 export default function Home() {
   return (
-    <div className="site-shell">
-      <Header />
-      <main id="main-content">
-        <section className="title-block on-field" aria-label="Introduction">
-          <Traces />
-          <div className="wrap">
-            <div className="title-grid">
-              <div>
-                <h1>
-                  <span>Anirudh</span>
-                  <span>Chidambaram</span>
-                </h1>
-                <p className="role">AI &amp; Full-Stack Engineer</p>
-                <p className="statement">
-                  I build agentic and RAG systems, and keep more than 100 production sites
-                  secure and running. Before that: robot firmware, backend
-                  infrastructure and an electric race car.</p>
-              </div>
-              <figure className="portrait">
-                <Image
-                  src="/images/me.jpg"
-                  alt="Anirudh Chidambaram outdoors in Melbourne"
-                  width={720}
-                  height={900}
-                  priority
-                  sizes="(max-width: 56rem) 16rem, 20rem"
-                />
-              </figure>
-            </div>
-            <ul className="facts">
-              {facts.map((fact, i) => (
-                <li key={fact.label} style={{ "--i": i } as React.CSSProperties}>
-                  <dl style={{ margin: 0 }}>
-                    <dt>{fact.label}</dt>
-                    <dd>{fact.value}</dd>
-                  </dl>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+    <main id="main-content" data-owner="Anirudh Chidambaram">
+      <section className="chapter hero" data-chapter="Harness">
+        <HeroHarness />
+        <div className="hero-actions">
+          <a className="tag red" href="#signal">
+            Trace the harness
+          </a>
+        </div>
+      </section>
 
-        <section className="section" aria-labelledby="work-heading">
-          <div className="wrap">
-            <div className="row">
-              <h2 id="work-heading">Selected work</h2>
-              <div>
-                <div className="entries">
-                  {projects.slice(0, 2).map((project) => (
-                    <ProjectEntry project={project} key={project.title} />
-                  ))}
-                </div>
-                <p className="more">
-                  <Link href="/projects">All projects</Link>
-                </p>
-              </div>
-            </div>
-
-            <div className="row" role="group" aria-labelledby="experience-heading">
-              <h2 id="experience-heading">Experience</h2>
-              <ExperienceList />
-            </div>
+      <section id="signal" className="chapter" data-chapter="Signal">
+        <div className="inner">
+          <Sleeve wire="hardware">The signal</Sleeve>
+          <div className="signal">
+            <Reveal>
+              <dl className="pinout">
+                {pinout.map((row) => (
+                  <div key={row.pin} style={{ "--c": wireVar(row.wire) } as CSSProperties}>
+                    <span className="pn">{row.pin}</span>
+                    <dt>{row.signal}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <h2 className="statement">I like the point where the diagram meets reality.</h2>
+              <p className="lede">
+                I build production AI systems at ROI.COM.AU Growth Agency: agentic and RAG pipelines on AWS that run
+                unattended. I started in electrical engineering and motorsport, then moved through robot firmware and
+                backend infrastructure, so I know how the stack works all the way down to the hardware.
+              </p>
+            </Reveal>
           </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+        </div>
+      </section>
+
+      <section id="layers" className="chapter band" data-chapter="Layers">
+        <PinnedLayers items={layers} />
+      </section>
+
+      <section id="moments" className="chapter" data-chapter="Moments">
+        <PinnedMoments items={moments} />
+      </section>
+
+      <section className="chapter band" data-chapter="Projects">
+        <div className="inner">
+          <Sleeve wire="contact">Projects</Sleeve>
+          <ProjectGrid />
+        </div>
+      </section>
+    </main>
   )
 }

@@ -5,12 +5,15 @@ export type Flow = {
   lanes: { label: string; steps: FlowStep[] }[]
 }
 
+export type Layer = "hardware" | "firmware" | "backend" | "ai"
+
 export type Project = {
+  layer: Layer
   title: string
   kind: string
   period?: string
   description: string
-  built: string
+  built?: string
   image?: string
   imageAlt?: string
   href?: string
@@ -22,39 +25,16 @@ export type Project = {
 // Bharat EV carry over from the previous site and are not on the resume.
 export const projects: Project[] = [
   {
+    layer: "ai",
     title: "ContextIQ",
     kind: "Agentic and RAG platform, ROI.COM.AU Growth Agency",
     period: "2025 – now",
     description:
-      "ROI's proprietary multi-tenant RAG and agentic pipeline on AWS, built for answer engine optimisation. It runs unattended: per-client brand-voice prompt tuning, S3-backed prompt versioning with rollback, CloudWatch monitoring on every invocation, and queue-based scheduling with automated failure recovery.",
-    built: "Lambda, ECR, API Gateway, S3, CloudWatch, ChromaDB, bge-base, Gemma",
+      "ROI's proprietary RAG and agentic platform for answer engine optimisation. I built it and I run it in production. How it works is not public.",
     status: "Proprietary, not public",
-    flow: {
-      caption:
-        "Simplified from the production design. Indexing and querying are separate paths over one vector store.",
-      lanes: [
-        {
-          label: "Index",
-          steps: [
-            { name: "Client content" },
-            { name: "Reverse HyDE indexing", note: "custom" },
-            { name: "bge-base embeddings" },
-            { name: "ChromaDB" },
-          ],
-        },
-        {
-          label: "Query",
-          steps: [
-            { name: "API Gateway" },
-            { name: "Lambda", note: "container from ECR" },
-            { name: "Retrieve from ChromaDB" },
-            { name: "Gemma", note: "prompt from versioned S3" },
-          ],
-        },
-      ],
-    },
   },
   {
+    layer: "ai",
     title: "Class: Job Seeker",
     kind: "AI career management app",
     period: "2025 – now",
@@ -80,38 +60,7 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "Video steganography encoder",
-    kind: "Binary-to-video storage tool, personal R&D",
-    description:
-      "A reversible Python pipeline that stores any file inside a video. The file is compressed with Zstandard, its bytes are mapped to RGB pixels across PNG frames, and ffmpeg encodes the frames as lossless video. Decoding runs the same path backwards.",
-    built: "Python, Zstandard, ffmpeg",
-    status: "No public link yet",
-    flow: {
-      caption: "Encoding path. Decoding reverses each step.",
-      lanes: [
-        {
-          label: "Encode",
-          steps: [
-            { name: "Any file" },
-            { name: "Zstandard", note: "compress" },
-            { name: "Bytes to RGB pixels", note: "PNG frames" },
-            { name: "ffmpeg", note: "lossless video" },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    title: "DunderDebunk",
-    kind: "Misinformation platform, UN SDG 17",
-    period: "2025",
-    description:
-      "A digital literacy platform for young Australians. It scores credibility across several media types using NLP and sentiment analysis, and includes a 1v1 tactical card game engine driven by React state.",
-    built: "React.js, Flask, Python, NLP",
-    image: "/images/dunder.jpg",
-    imageAlt: "DunderDebunk platform",
-  },
-  {
+    layer: "ai",
     title: "PixTag",
     kind: "Computer vision system",
     description:
@@ -135,6 +84,41 @@ export const projects: Project[] = [
     },
   },
   {
+    layer: "ai",
+    title: "DunderDebunk",
+    kind: "Misinformation platform, UN SDG 17",
+    period: "2025",
+    description:
+      "A digital literacy platform for young Australians. It scores credibility across several media types using NLP and sentiment analysis, and includes a 1v1 tactical card game engine driven by React state.",
+    built: "React.js, Flask, Python, NLP",
+    image: "/images/dunder.jpg",
+    imageAlt: "DunderDebunk platform",
+  },
+  {
+    layer: "backend",
+    title: "Video steganography encoder",
+    kind: "Binary-to-video storage tool, personal R&D",
+    description:
+      "A reversible Python pipeline that stores any file inside a video. The file is compressed with Zstandard, its bytes are mapped to RGB pixels across PNG frames, and ffmpeg encodes the frames as lossless video. Decoding runs the same path backwards.",
+    built: "Python, Zstandard, ffmpeg",
+    status: "No public link yet",
+    flow: {
+      caption: "Encoding path. Decoding reverses each step.",
+      lanes: [
+        {
+          label: "Encode",
+          steps: [
+            { name: "Any file" },
+            { name: "Zstandard", note: "compress" },
+            { name: "Bytes to RGB pixels", note: "PNG frames" },
+            { name: "ffmpeg", note: "lossless video" },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    layer: "backend",
     title: "PETris",
     kind: "Full-stack platform",
     description:
@@ -144,6 +128,7 @@ export const projects: Project[] = [
     imageAlt: "PETris medical imaging booking platform",
   },
   {
+    layer: "hardware",
     title: "Formula Bharat EV",
     kind: "Electrical systems, Velocita Racing",
     period: "2019 – 2022",
@@ -158,42 +143,49 @@ export const projects: Project[] = [
 export const experience = [
   {
     period: "2025 – now",
+    layer: "ai" as Layer,
     company: "ROI.COM.AU Growth Agency",
     role: "AI & Full-Stack Engineer",
     text: "Built ContextIQ, plus internal tools, a GA4 and Search Console pipeline for keyword gaps, custom CMS setups and a CMS-agnostic schema markup workflow. Owns security, infrastructure and deliverability across 100+ production sites: WAF, audits, DNS, hosting, hardening and incident recovery.",
   },
   {
     period: "2025",
+    layer: "backend" as Layer,
     company: "ByteCroniX",
     role: "Android Developer (volunteer)",
     text: "Built Android apps in Kotlin and Java in a short engagement.",
   },
   {
     period: "2022 – 2023",
+    layer: "firmware" as Layer,
     company: "Kawasaki Robotics India",
     role: "Junior Software Engineer, Semiconductor Division",
     text: "Cut firmware validation from 4 weeks to 2. Rewrote legacy C test tools in Python, built regression, pathfinding and overnight test suites, and a socket bridge to the robot's AS language for real-time tracking.",
   },
   {
     period: "2022",
+    layer: "backend" as Layer,
     company: "Aera Technology",
     role: "Back-end Developer (intern)",
     text: "Maintained the Deployment Manager that migrates client applications between environments. Took over live production incidents, data duplication bugs and deployment failures after a senior engineer left mid-project.",
   },
   {
     period: "2021 – 2022",
+    layer: "hardware" as Layer,
     company: "Delta Electronics India",
     role: "Assistant Electrical Engineer",
     text: "Quality control and hardware assurance on an electronic device assembly line.",
   },
   {
     period: "2020",
+    layer: "hardware" as Layer,
     company: "Tekhsol",
     role: "IoT Intern",
     text: "Programmed IoT prototypes with BLE, Arduino and ESP8266. Built a Siamese neural network to detect people in low-quality video.",
   },
   {
     period: "2019 – 2022",
+    layer: "hardware" as Layer,
     company: "Velocita Racing",
     role: "Electrical Technician, PSG Formula Bharat EV team",
     text: "Designed, simulated and validated circuits for the team's electric race car.",
@@ -251,7 +243,36 @@ export const community = [
 ]
 
 export const contact = {
+  // Not shown on the site for now: contact goes through LinkedIn until an achida.net forwarder exists.
   email: "anirudh.chida@gmail.com",
   linkedin: "https://www.linkedin.com/in/anirudh-chida/",
   github: "https://github.com/RootSlayr",
 }
+
+export const projectSlug = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+
+export const layers: { key: Layer; title: string; text: string }[] = [
+  {
+    key: "ai",
+    title: "AI",
+    text: "Production RAG and agent systems. Computer vision with YOLO.",
+  },  {
+    key: "backend",
+    title: "Backend and cloud",
+    text: "AWS infrastructure and security across 100+ production sites.",
+  },
+  {
+    key: "firmware",
+    title: "Firmware",
+    text: "Validation tooling in C and Python for semiconductor robots. Firmware validation cut from 4 weeks to 2.",
+  },
+  {
+    key: "hardware",
+    title: "Hardware",
+    text: "Circuits for an electric race car, simulated in MATLAB. IoT prototypes on BLE, Arduino and ESP8266.",
+  },
+]
